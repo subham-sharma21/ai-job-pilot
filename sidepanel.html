@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobCopilot AI</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <h1 class="brand-title">JobCopilot AI</h1>
+          <span class="brand-subtitle">Smart Grounded Cover Letters</span>
+        </div>
+      </div>
+      <div class="header-badge" id="modelPill">AI Engine</div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tab-generate">
+        <span>⚡</span> Generate
+      </button>
+      <button class="tab-btn" data-tab="tab-profile">
+        <span>📄</span> Resume
+      </button>
+      <button class="tab-btn" data-tab="tab-tracker">
+        <span>📊</span> Tracker
+      </button>
+      <button class="tab-btn" data-tab="tab-settings">
+        <span>⚙️</span> Settings
+      </button>
+    </nav>
+
+    <!-- Tab 1: Generate -->
+    <main id="tab-generate" class="tab-pane active">
+      <!-- Quick Actions -->
+      <section class="card detect-card">
+        <div class="action-btn-row">
+          <button id="btnAutoDetect" class="btn btn-secondary btn-flex">
+            <span>🎯</span> Auto-Detect Job
+          </button>
+          <button id="btnClipboardPaste" class="btn btn-secondary btn-flex" title="Paste & auto-split JD copied to your clipboard">
+            <span>📋</span> Smart Paste
+          </button>
+        </div>
+        <div id="detectStatus" class="status-indicator"></div>
+      </section>
+
+      <!-- Job Info Form -->
+      <section class="card form-card">
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="companyName">Company</label>
+            <input type="text" id="companyName" placeholder="e.g. TrueFoundry" />
+          </div>
+          <div class="input-group">
+            <label for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" placeholder="e.g. AI Engineer" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="jobDescription">
+            Job Description / Requirements
+            <span class="char-count" id="jdCharCount">0 chars</span>
+          </label>
+          <textarea id="jobDescription" rows="4" placeholder="Paste or auto-detect JD text..."></textarea>
+        </div>
+
+        <!-- Keyword & Gap Analysis Badge Container -->
+        <div id="gapAnalysisContainer" class="gap-container hidden">
+          <div class="gap-header">
+            <span>Match Analysis</span>
+            <span id="matchScoreBadge" class="score-badge">85% Match</span>
+          </div>
+          <div class="keyword-tags">
+            <div id="matchedKeywords" class="tag-group"></div>
+            <div id="missingKeywords" class="tag-group"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Generation Controls -->
+      <section class="card controls-card">
+        <div class="control-row">
+          <div class="control-group">
+            <label for="toneSelect">Tone</label>
+            <select id="toneSelect">
+              <option value="punchy" selected>Direct & Metric-Driven (Recommended)</option>
+              <option value="startup">Startup & Conversational</option>
+              <option value="technical">Deep Technical & Architectural</option>
+              <option value="formal">Formal & Traditional</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="lengthSelect">Length</label>
+            <select id="lengthSelect">
+              <option value="short" selected>Short (~150 words - Wellfound)</option>
+              <option value="medium">Standard (~250 words)</option>
+              <option value="detailed">In-depth (~350 words)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="customInstructions">Custom Angle (Optional)</label>
+          <input type="text" id="customInstructions" placeholder="e.g. Highlight my LangGraph & evaluation work" />
+        </div>
+
+        <button id="btnGenerate" class="btn btn-primary btn-block">
+          <span>✨</span> Generate Grounded Cover Letter
+        </button>
+      </section>
+
+      <!-- Output Section -->
+      <section class="card output-card" id="outputSection">
+        <div class="output-header">
+          <div class="output-meta">
+            <span class="output-title">Generated Letter</span>
+            <span id="wordCountBadge" class="badge">0 words</span>
+          </div>
+          <div class="output-quick-actions">
+            <button id="btnCopy" class="btn-icon" title="Copy to Clipboard">📋 Copy</button>
+            <button id="btnAutoPaste" class="btn-icon btn-accent" title="Auto-Paste into Page Form">🚀 Auto-Paste</button>
+          </div>
+        </div>
+
+        <div id="outputContainer" class="output-content" contenteditable="true" placeholder="Generated cover letter will stream here..."></div>
+
+        <div class="output-footer">
+          <button id="btnSaveToTracker" class="btn btn-sm btn-secondary">
+            <span>💾</span> Save to Job Tracker
+          </button>
+          <span id="actionFeedback" class="action-feedback"></span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tab 2: Resume Profile -->
+    <main id="tab-profile" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <h3>Candidate Profile & Master Resume</h3>
+          <p class="card-desc">Grounded prompt generation uses this real data. Never invents facts.</p>
+        </div>
+
+        <div class="input-group">
+          <label for="candidateName">Full Name</label>
+          <input type="text" id="candidateName" placeholder="Your Name" />
+        </div>
+
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="candidateEmail">Email</label>
+            <input type="email" id="candidateEmail" placeholder="you@email.com" />
+          </div>
+          <div class="input-group">
+            <label for="candidatePortfolio">Portfolio / GitHub</label>
+            <input type="text" id="candidatePortfolio" placeholder="github.com/yourhandle" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="masterResume">
+            Master Resume (Markdown / Text)
+            <span class="info-tip">Include your projects, metrics, and technical skills</span>
+          </label>
+          <textarea id="masterResume" rows="14" placeholder="Paste your complete resume markdown or text here..."></textarea>
+        </div>
+
+        <button id="btnSaveProfile" class="btn btn-primary btn-block">
+          Save Profile
+        </button>
+        <div id="profileSavedToast" class="toast hidden">Profile saved to local storage!</div>
+      </div>
+    </main>
+
+    <!-- Tab 3: Tracker -->
+    <main id="tab-tracker" class="tab-pane">
+      <div class="card">
+        <div class="tracker-header">
+          <div>
+            <h3>Applications</h3>
+            <span id="trackerCount" class="badge">0 logged</span>
+          </div>
+          <div class="tracker-actions">
+            <button id="btnExportCSV" class="btn btn-sm btn-secondary">Export CSV</button>
+            <button id="btnClearTracker" class="btn btn-sm btn-danger">Clear</button>
+          </div>
+        </div>
+
+        <div id="trackerList" class="tracker-list">
+          <div class="empty-state">No saved applications yet. Generate a letter and click "Save to Tracker"!</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Tab 4: Settings -->
+    <main id="tab-settings" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <h3>AI Provider & Model Settings</h3>
+          <p class="card-desc">Choose your free API provider.</p>
+        </div>
+
+        <div class="input-group">
+          <label for="providerSelect">AI Provider</label>
+          <select id="providerSelect">
+            <option value="groq" selected>Groq Cloud (Fast Free Inference)</option>
+            <option value="gemini">Google Gemini (Free - Gemini 2.0 Flash)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="apiKey">
+            <span id="apiKeyLabel">Groq API Key (starts with gsk_...)</span>
+            <a id="apiKeyLink" href="https://console.groq.com/keys" target="_blank" class="link-external">Get Free Key &rarr;</a>
+          </label>
+          <input type="password" id="apiKey" placeholder="gsk_..." />
+          <div id="keyDiagnosis" class="key-diagnosis"></div>
+        </div>
+
+        <div class="input-group">
+          <label for="modelSelect">
+            LLM Model
+            <span id="modelRefreshNotice" class="info-tip">Auto-synced</span>
+          </label>
+          <select id="modelSelect">
+            <option value="openai/gpt-oss-120b" selected>GPT OSS 120B (Groq Recommended)</option>
+            <option value="openai/gpt-oss-20b">GPT OSS 20B (Groq Fast)</option>
+            <option value="qwen/qwen3.8-27b">Qwen 3.8 27B (Groq)</option>
+          </select>
+        </div>
+
+        <div class="action-btn-row" style="margin-top: 10px;">
+          <button id="btnSaveSettings" class="btn btn-primary btn-flex">
+            Save Settings
+          </button>
+          <button id="btnTestKey" class="btn btn-secondary btn-flex">
+            🔍 Sync Models & Test
+          </button>
+        </div>
+        <div id="settingsSavedToast" class="toast hidden">Settings saved!</div>
+        <div id="testKeyStatus" class="status-indicator"></div>
+      </div>
+
+      <div class="card info-box">
+        <h4>💡 Active Free Models</h4>
+        <p>• <strong>Groq:</strong> <code>openai/gpt-oss-120b</code>, <code>openai/gpt-oss-20b</code>, <code>qwen/qwen3.8-27b</code></p>
+        <p>• <strong>Gemini:</strong> <code>gemini-2.0-flash</code>, <code>gemini-1.5-flash</code></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
