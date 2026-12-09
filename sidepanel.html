@@ -112,9 +112,10 @@
           <input type="text" id="customInstructions" placeholder="e.g. Highlight my LangGraph & evaluation work" />
         </div>
 
-        <button id="btnGenerate" class="btn btn-primary btn-block">
-          <span>✨</span> Generate Grounded Cover Letter
-        </button>
+        <button id="btnOfflineDraft" class="btn btn-primary btn-block">Draft offline</button>
+        <button id="btnGenerate" class="btn btn-secondary btn-block">Polish with AI (optional)</button>
+        <p id="generationStatus" class="card-desc" role="status" aria-live="polite"></p>
+        <pre id="resumeEvidence" class="card-desc" style="white-space: pre-wrap; overflow-wrap: anywhere"></pre>
       </section>
 
       <!-- Output Section -->
@@ -130,7 +131,7 @@
           </div>
         </div>
 
-        <div id="outputContainer" class="output-content" contenteditable="true" placeholder="Generated cover letter will stream here..."></div>
+        <div id="outputContainer" class="output-content" contenteditable="true" placeholder="Your editable draft appears here."></div>
 
         <div class="output-footer">
           <button id="btnSaveToTracker" class="btn btn-sm btn-secondary">
@@ -146,7 +147,7 @@
       <div class="card">
         <div class="card-header">
           <h3>Candidate Profile & Master Resume</h3>
-          <p class="card-desc">Grounded prompt generation uses this real data. Never invents facts.</p>
+          <p class="card-desc">Use your real résumé to build offline drafts from matching evidence.</p>
         </div>
 
         <div class="input-group">
